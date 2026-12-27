@@ -5,25 +5,19 @@ from duckduckgo_search import DDGS
 def web_search(query: str) -> str:
     """
     Searches the internet for relevant information.
-
     Args:
         query: The search query.
     """
-
     results = DDGS().text(query, max_results=3)
-
     output = ""
-
     for result in results:
         output += result["body"] + "\n"
-
     return output
 
 @tool
 def calculator(a : float, b : float, operation : str) -> float:
     """
     Performs an arithmetic operation on two numbers.
-
     Args:
         a: The first number.
         b: The second number.
@@ -49,7 +43,6 @@ model = OpenAIServerModel(
     temperature=0.8
 )
 
-
 agent = CodeAgent(
     tools=[calculator,web_search],
     model=model,
@@ -59,10 +52,8 @@ agent = CodeAgent(
 
 while True:
     query = input("You: ")
-
     if query.lower() == "exit":
         break
-
     result = agent.run(query)
     print("Agent:", result)
 

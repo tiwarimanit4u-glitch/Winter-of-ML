@@ -163,7 +163,6 @@ def call_llm(messages):
     )
 
     response.raise_for_status()
-
     return response.json()["message"]["content"]
 
 
@@ -179,13 +178,10 @@ def run_agent(query, previous_answer=None):
     for step in range(10):
         while True:
             response = call_llm(messages)
-
             parsed_response = json.loads(response)
             print(f"LLM Action: {parsed_response}")
-
             if parsed_response["action"] == "final_answer":
                 return parsed_response["answer"]
-
             elif parsed_response["action"] == "calculator":
                 observation = calculator(
                     parsed_response["a"],
@@ -194,19 +190,14 @@ def run_agent(query, previous_answer=None):
                 )
             messages.append({"role": "assistant", "content": response})
             messages.append({"role": "user", "content": f"Observation: {observation}"})
-
     return "Maximum steps exceeded"
 
 
 previous_answer = None
 while True:
     query = input("You: ")
-
     if query.lower() == "exit":
         break
-
     answer = run_agent(query, previous_answer)
-
     print("Agent:", answer)
-
     previous_answer = answer
